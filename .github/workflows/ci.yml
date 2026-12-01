@@ -34,6 +34,9 @@ jobs:
         with:
           tool: just
       - uses: jdx/mise-action@v5
+        with:
+          # Install into the project-local directory the justfile runs tools from, so the cache covers them.
+          mise_dir: ${{ github.workspace }}/var/mise
 
       # Run the same prek hooks devs run locally; .pre-commit-config.yaml is the
       # source of truth. Tests are a separate step for visible timing.
