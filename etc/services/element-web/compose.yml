@@ -1,6 +1,6 @@
 services:
   element-web:
-    image: ghcr.io/element-hq/element-web:v1.12.37
+    image: ghcr.io/element-hq/element-web:v1.12.38
     user: "${UID}:${GID}"
     restart: unless-stopped
     environment:
