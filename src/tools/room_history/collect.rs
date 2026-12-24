@@ -261,7 +261,7 @@ fn contains_secrets(raw: &Raw<AnySyncTimelineEvent>) -> bool {
     [content.as_ref(), edit.as_ref()]
         .into_iter()
         .flatten()
-        .any(|content| marked(content) || content.get("m.new_content").is_some_and(&marked))
+        .any(|content| marked(content) || content.get("m.new_content").is_some_and(marked))
 }
 
 /// Tells whether an event is an edit (also when encrypted, as relations stay unencrypted).
