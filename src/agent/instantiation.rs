@@ -109,6 +109,9 @@ fn create_controller_from_provider_and_json_value_config(
         AgentProvider::TogetherAI => {
             provider::openai_compat::create_controller_from_yaml_value_config(agent_id, config)
         }
+        AgentProvider::TrustedRouter => {
+            provider::openai_compat::create_controller_from_yaml_value_config(agent_id, config)
+        }
         AgentProvider::Venice => {
             provider::venice::create_controller_from_yaml_value_config(agent_id, config)
         }
@@ -153,9 +156,31 @@ pub fn default_config_for_provider(provider: &AgentProvider) -> serde_yaml_ng::V
             let config = super::provider::togetherai::default_config();
             serde_yaml_ng::to_value(config).expect("Failed to serialize config")
         }
+        AgentProvider::TrustedRouter => {
+            let config = super::provider::trustedrouter::default_config();
+            serde_yaml_ng::to_value(config).expect("Failed to serialize config")
+        }
         AgentProvider::Venice => {
             let config = super::provider::venice::default_config();
             serde_yaml_ng::to_value(config).expect("Failed to serialize config")
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn trustedrouter_default_config_matches_the_documented_sample() {
+        let provider = AgentProvider::from_string("trustedrouter").unwrap();
+        let config = default_config_for_provider(&provider);
+
+        let sample = include_str!("../../docs/sample-provider-configs/trustedrouter.yml");
+        let sample: serde_yaml_ng::Value = serde_yaml_ng::from_str(sample).unwrap();
+        assert_eq!(config, sample);
+
+        create_controller_from_provider_and_json_value_config("my-agent", &provider, config)
+            .unwrap();
     }
 }

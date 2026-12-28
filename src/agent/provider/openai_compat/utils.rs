@@ -154,6 +154,10 @@ fn models_without_tools() -> &'static RwLock<HashSet<(String, String)>> {
     MODELS.get_or_init(|| RwLock::new(HashSet::new()))
 }
 
+pub(super) fn is_trustedrouter(base_url: &str) -> bool {
+    reqwest::Url::parse(base_url).is_ok_and(|url| url.host_str() == Some("api.trustedrouter.com"))
+}
+
 pub(super) fn model_rejects_tools(base_url: &str, model_id: &str) -> bool {
     models_without_tools()
         .read()
