@@ -46,10 +46,8 @@ jobs:
       - name: Unit tests
         run: just test
 
-  # The prek job never builds a container image, so a bump of the Dockerfile's
-  # base image would reach main unvalidated and fail later, when building the
-  # edge image. These two jobs close that gap on branches: decide whether a
-  # Dockerfile changed, and if so build the image - but without pushing anything.
+  # The prek job tests the host toolchain. On branches, build the image too when
+  # its base image or compiler pin changes so the release build is checked before merging.
   #
   # The build is gated rather than unconditional because it is a full Rust
   # release build; running it on every push would turn a ~1 minute pipeline into
@@ -64,7 +62,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Look for Dockerfile changes against main
+      - name: Look for build image or Rust toolchain changes against main
         id: decide
         run: |
           if [ "${{ github.event_name }}" = 'workflow_dispatch' ]; then
@@ -82,11 +80,11 @@ jobs:
           fi
 
           git fetch --no-tags origin main
-          if git diff --name-only origin/main HEAD -- Dockerfile | grep -q .; then
-            echo 'A Dockerfile changed; the image will be built.'
+          if git diff --name-only origin/main HEAD -- Dockerfile rust-toolchain.toml | grep -q .; then
+            echo 'The Dockerfile or Rust toolchain changed. Building the image.'
             echo 'build=true' >> "$GITHUB_OUTPUT"
           else
-            echo 'No Dockerfile changed.'
+            echo 'Neither the Dockerfile nor the Rust toolchain changed.'
             echo 'build=false' >> "$GITHUB_OUTPUT"
           fi
 
