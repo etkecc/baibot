@@ -59,8 +59,10 @@ impl Controller {
     fn post(&self, path: &str) -> reqwest::RequestBuilder {
         let mut request = self.http.post(self.url(path));
 
-        // TrustedRouter shows usage by app name.
-        if super::utils::is_trustedrouter(&self.config.base_url) {
+        // TrustedRouter and MartLLM show usage by app name.
+        if super::utils::is_trustedrouter(&self.config.base_url)
+            || super::utils::is_martllm(&self.config.base_url)
+        {
             request = request.header("X-Title", "baibot");
         }
 
@@ -595,6 +597,22 @@ mod tests {
         assert_eq!(title(&default_url).unwrap(), "baibot");
         assert!(title("https://openrouter.ai/api/v1").is_none());
         assert!(title("https://api.trustedrouter.com.example.org/v1").is_none());
+    }
+
+    #[test]
+    fn app_name_goes_to_martllm_only() {
+        let title = |base_url: &str| {
+            let controller = Controller::new(Config {
+                base_url: base_url.to_owned(),
+                ..Default::default()
+            });
+            let request = controller.post("chat/completions").build().unwrap();
+            request.headers().get("X-Title").cloned()
+        };
+
+        let default_url = crate::agent::provider::martllm::default_config().base_url;
+        assert_eq!(title(&default_url).unwrap(), "baibot");
+        assert!(title("https://api.martllm.com.example.org/v1").is_none());
     }
 
     #[test]

@@ -13,6 +13,7 @@ The list of supported providers is below.
   - [Anthropic](#anthropic)
   - [Groq](#groq)
   - [LocalAI](#localai)
+  - [MartLLM](#martllm)
   - [Mistral](#mistral)
   - [Ollama](#ollama)
   - [OpenAI](#openai)
@@ -85,6 +86,20 @@ You don't need to choose just one though. The bot supports [mixing & matching mo
   - create a global agent: `!bai agent create-global localai my-localai-agent`
 
 💡 When creating an agent, the bot will show you an up-to-date sample configuration for this provider which looks [like this](./sample-provider-configs/localai.yml).
+
+
+### MartLLM
+
+[MartLLM](https://martllm.com/?ref=agent:baibot) is an OpenAI-compatible API for text, picture, video, music and speech models from many makers, with one prepaid API key.
+
+- 🆔 Identifier: `martllm`
+- 🔗 Links: [🏠 Home page](https://martllm.com/?ref=agent:baibot), [👤 Sign up](https://martllm.com/signup?ref=agent:baibot&next=/dashboard/keys), [📋 Models list](https://martllm.com/models?ref=agent:baibot)
+- 🌟 Capabilities: [💬 text-generation](./features.md#-text-generation) (no vision, no provider tools)
+- 🗲 Quick start:
+  - create a room-local agent: `!bai agent create-room-local martllm my-martllm-agent`
+  - create a global agent: `!bai agent create-global martllm my-martllm-agent`
+
+💡 When creating an agent, the bot will show you an up-to-date sample configuration for this provider which looks [like this](./sample-provider-configs/martllm.yml).
 
 
 ### Mistral

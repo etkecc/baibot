@@ -4,6 +4,7 @@ mod controller;
 pub(crate) mod entity;
 pub(super) mod groq;
 pub mod localai;
+pub(super) mod martllm;
 pub(super) mod mistral;
 pub mod ollama;
 pub mod openai;
