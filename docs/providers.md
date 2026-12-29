@@ -19,6 +19,7 @@ The list of supported providers is below.
   - [OpenAI Compatible](#openai-compatible)
   - [OpenRouter](#openrouter)
   - [Together AI](#together-ai)
+  - [TrustedRouter](#trustedrouter)
   - [Venice](#venice)
 
 
@@ -194,6 +195,20 @@ This provider is just as featureful as the [OpenAI](#openai) provider, but is mo
   - create a global agent: `!bai agent create-global together-ai my-together-ai-agent`
 
 💡 When creating an agent, the bot will show you an up-to-date sample configuration for this provider which looks [like this](./sample-provider-configs/together-ai.yml).
+
+
+### TrustedRouter
+
+[TrustedRouter](https://trustedrouter.com/?utm_source=baibot) is an OpenAI-compatible gateway to models from many providers, with one API key.
+
+- 🆔 Identifier: `trustedrouter`
+- 🔗 Links: [🏠 Home page](https://trustedrouter.com/?utm_source=baibot), [👤 Sign up](https://trustedrouter.com/console/api-keys?utm_source=baibot), [📋 Models list](https://trustedrouter.com/models?utm_source=baibot)
+- 🌟 Capabilities: [💬 text-generation](./features.md#-text-generation) (no vision, no provider tools)
+- 🗲 Quick start:
+  - create a room-local agent: `!bai agent create-room-local trustedrouter my-trustedrouter-agent`
+  - create a global agent: `!bai agent create-global trustedrouter my-trustedrouter-agent`
+
+💡 When creating an agent, the bot will show you an up-to-date sample configuration for this provider which looks [like this](./sample-provider-configs/trustedrouter.yml).
 
 
 ### Venice

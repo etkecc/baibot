@@ -11,6 +11,7 @@ pub enum AgentProvider {
     OpenAICompat,
     OpenRouter,
     TogetherAI,
+    TrustedRouter,
     Venice,
 }
 
@@ -26,6 +27,7 @@ impl AgentProvider {
             &Self::OpenAICompat,
             &Self::OpenRouter,
             &Self::TogetherAI,
+            &Self::TrustedRouter,
             &Self::Venice,
         ]
     }
@@ -41,6 +43,7 @@ impl AgentProvider {
             Self::OpenAICompat => "openai-compatible",
             Self::OpenRouter => "openrouter",
             Self::TogetherAI => "together-ai",
+            Self::TrustedRouter => "trustedrouter",
             Self::Venice => "venice",
         }
     }
@@ -56,6 +59,7 @@ impl AgentProvider {
             "openai-compatible" => Ok(Self::OpenAICompat),
             "openrouter" => Ok(Self::OpenRouter),
             "together-ai" => Ok(Self::TogetherAI),
+            "trustedrouter" => Ok(Self::TrustedRouter),
             "venice" => Ok(Self::Venice),
             _ => Err("Unexpected string value"),
         }
@@ -181,6 +185,18 @@ impl AgentProvider {
                 wiki_url: None,
                 sign_up_url: Some("https://api.together.ai/signup"),
                 models_list_url: Some("https://api.together.xyz/models"),
+                supported_purposes: vec![AgentPurpose::TextGeneration],
+                text_generation_supports_vision: false,
+                text_generation_supports_provider_tools: false,
+            },
+            Self::TrustedRouter => AgentProviderInfo {
+                id: Self::TrustedRouter.to_static_str(),
+                name: "TrustedRouter",
+                description: "TrustedRouter is an OpenAI-compatible gateway to models from many providers, with one API key.",
+                homepage_url: Some("https://trustedrouter.com/?utm_source=baibot"),
+                wiki_url: None,
+                sign_up_url: Some("https://trustedrouter.com/console/api-keys?utm_source=baibot"),
+                models_list_url: Some("https://trustedrouter.com/models?utm_source=baibot"),
                 supported_purposes: vec![AgentPurpose::TextGeneration],
                 text_generation_supports_vision: false,
                 text_generation_supports_provider_tools: false,
