@@ -1,3 +1,4 @@
+pub(super) mod aiapi_network;
 pub mod anthropic;
 mod config;
 mod controller;

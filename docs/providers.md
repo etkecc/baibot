@@ -10,6 +10,7 @@ The list of supported providers is below.
 - [How to choose a provider](#how-to-choose-a-provider)
 - [How to use a provider](#how-to-use-a-provider)
 - [Supported providers](#supported-providers)
+  - [AI API (aiapi.network)](#ai-api-aiapinetwork)
   - [Anthropic](#anthropic)
   - [Groq](#groq)
   - [LocalAI](#localai)
@@ -44,6 +45,20 @@ You don't need to choose just one though. The bot supports [mixing & matching mo
 
 
 ### Supported providers
+
+### AI API (aiapi.network)
+
+[AI API (aiapi.network)](https://aiapi.network/) is an OpenAI-compatible API to models from several labs, paid from prepaid credit.
+
+- 🆔 Identifier: `aiapi-network`
+- 🔗 Links: [🏠 Home page](https://aiapi.network/), [👤 Sign up](https://aiapi.network/keys), [📋 Models list](https://aiapi.network/models)
+- 🌟 Capabilities: [💬 text-generation](./features.md#-text-generation) (no vision, no provider tools)
+- 🗲 Quick start:
+  - create a room-local agent: `!bai agent create-room-local aiapi-network my-aiapi-network-agent`
+  - create a global agent: `!bai agent create-global aiapi-network my-aiapi-network-agent`
+
+💡 When creating an agent, the bot will show you an up-to-date sample configuration for this provider which looks [like this](./sample-provider-configs/aiapi-network.yml).
+
 
 ### Anthropic
 

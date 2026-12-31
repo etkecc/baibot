@@ -82,6 +82,9 @@ fn create_controller_from_provider_and_json_value_config(
     config: serde_yaml_ng::Value,
 ) -> Result<ControllerType> {
     match provider {
+        AgentProvider::AiApiNetwork => {
+            provider::openai_compat::create_controller_from_yaml_value_config(agent_id, config)
+        }
         AgentProvider::Anthropic => {
             provider::anthropic::create_controller_from_yaml_value_config(agent_id, config)
         }
@@ -120,6 +123,10 @@ fn create_controller_from_provider_and_json_value_config(
 
 pub fn default_config_for_provider(provider: &AgentProvider) -> serde_yaml_ng::Value {
     match provider {
+        AgentProvider::AiApiNetwork => {
+            let config = super::provider::aiapi_network::default_config();
+            serde_yaml_ng::to_value(config).expect("Failed to serialize config")
+        }
         AgentProvider::Anthropic => {
             let config = super::provider::anthropic::default_config();
             serde_yaml_ng::to_value(config).expect("Failed to serialize config")
@@ -170,6 +177,19 @@ pub fn default_config_for_provider(provider: &AgentProvider) -> serde_yaml_ng::V
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn aiapi_network_default_config_matches_the_documented_sample() {
+        let provider = AgentProvider::from_string("aiapi-network").unwrap();
+        let config = default_config_for_provider(&provider);
+
+        let sample = include_str!("../../docs/sample-provider-configs/aiapi-network.yml");
+        let sample: serde_yaml_ng::Value = serde_yaml_ng::from_str(sample).unwrap();
+        assert_eq!(config, sample);
+
+        create_controller_from_provider_and_json_value_config("my-agent", &provider, config)
+            .unwrap();
+    }
 
     #[test]
     fn trustedrouter_default_config_matches_the_documented_sample() {

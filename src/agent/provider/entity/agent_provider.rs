@@ -2,6 +2,7 @@ use crate::agent::AgentPurpose;
 
 #[derive(Debug, Clone)]
 pub enum AgentProvider {
+    AiApiNetwork,
     Anthropic,
     Groq,
     LocalAI,
@@ -18,6 +19,7 @@ pub enum AgentProvider {
 impl AgentProvider {
     pub fn choices() -> Vec<&'static Self> {
         vec![
+            &Self::AiApiNetwork,
             &Self::Anthropic,
             &Self::Groq,
             &Self::LocalAI,
@@ -34,6 +36,7 @@ impl AgentProvider {
 
     pub fn to_static_str(&self) -> &'static str {
         match &self {
+            Self::AiApiNetwork => "aiapi-network",
             Self::Anthropic => "anthropic",
             Self::Groq => "groq",
             Self::LocalAI => "localai",
@@ -50,6 +53,7 @@ impl AgentProvider {
 
     pub fn from_string(s: &str) -> Result<Self, &'static str> {
         match s {
+            "aiapi-network" => Ok(Self::AiApiNetwork),
             "anthropic" => Ok(Self::Anthropic),
             "groq" => Ok(Self::Groq),
             "localai" => Ok(Self::LocalAI),
@@ -67,6 +71,18 @@ impl AgentProvider {
 
     pub fn info(&self) -> AgentProviderInfo {
         match &self {
+            Self::AiApiNetwork => AgentProviderInfo {
+                id: Self::AiApiNetwork.to_static_str(),
+                name: "AI API (aiapi.network)",
+                description: "AI API (aiapi.network) is an OpenAI-compatible API to models from several labs, paid from prepaid credit.",
+                homepage_url: Some("https://aiapi.network/"),
+                wiki_url: None,
+                sign_up_url: Some("https://aiapi.network/keys"),
+                models_list_url: Some("https://aiapi.network/models"),
+                supported_purposes: vec![AgentPurpose::TextGeneration],
+                text_generation_supports_vision: false,
+                text_generation_supports_provider_tools: false,
+            },
             Self::Anthropic => AgentProviderInfo {
                 id: Self::Anthropic.to_static_str(),
                 name: "Anthropic",
