@@ -16,18 +16,11 @@ pub enum AgentProvider {
 }
 
 impl AgentProvider {
-    pub fn choices() -> Vec<&'static Self> {
+    pub fn recommended() -> Vec<&'static Self> {
         vec![
             &Self::Anthropic,
-            &Self::Groq,
-            &Self::LocalAI,
-            &Self::Mistral,
-            &Self::Ollama,
             &Self::OpenAI,
             &Self::OpenAICompat,
-            &Self::OpenRouter,
-            &Self::TogetherAI,
-            &Self::TrustedRouter,
             &Self::Venice,
         ]
     }
@@ -134,7 +127,7 @@ impl AgentProvider {
             Self::OpenAI => AgentProviderInfo {
                 id: Self::OpenAI.to_static_str(),
                 name: "OpenAI",
-                description: "OpenAI is an American AI company providing powerful language models.\n\nUse this provider either with the OpenAI API or with other OpenAI-compatible API services which **fully** adhere to the [OpenAI API spec](https://github.com/openai/openai-openapi/).\nFor services which are not fully compatible with the OpenAI API, consider using the **OpenAI Compatible** provider.",
+                description: "Use this provider with the OpenAI API. For other services that implement the OpenAI API, use **OpenAI Compatible**.",
                 homepage_url: Some("https://openai.com/"),
                 wiki_url: Some("https://en.wikipedia.org/wiki/OpenAI"),
                 sign_up_url: Some("https://platform.openai.com/signup"),
@@ -151,7 +144,7 @@ impl AgentProvider {
             Self::OpenAICompat => AgentProviderInfo {
                 id: Self::OpenAICompat.to_static_str(),
                 name: "OpenAI Compatible",
-                description: "This provider allows you to use OpenAI-compatible API services like [OpenRouter](https://openrouter.ai/), [Together AI](https://www.together.ai/), etc.\n\nSome of these popular services already have **shortcut** providers (leading to this one behind the scenes) - this make it easier to get started.\n\nThis provider just as featureful as the **OpenAI** provider, but is more compatible with services which do not fully adhere to the [OpenAI API spec](https://github.com/openai/openai-openapi/).",
+                description: "Use this provider with services that implement the OpenAI API. Set the API base URL, the API key if required, and the model IDs for the capabilities you want to use.",
                 homepage_url: None,
                 wiki_url: None,
                 sign_up_url: None,

@@ -145,7 +145,7 @@ fn make_use_of_me_agent_creation(
 ) -> String {
     let message = r#"**To make use of me**:
 
-1. ☁️ **Choose an agent provider** (e.g. OpenAI, Mistral, etc). Send a `%command_prefix% provider` command to see the list.
+1. ☁️ **Choose an agent provider** (for example, OpenAI or Anthropic). Send a `%command_prefix% provider` command to see the list.
 2. 🤖 %create_one_or_more_agents%
 3. 🤝 %set_new_agent_as_handler%
 4. 👋 %send_a_message%

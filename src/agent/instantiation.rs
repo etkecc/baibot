@@ -172,6 +172,39 @@ mod tests {
     use super::*;
 
     #[test]
+    fn deprecated_presets_still_load_without_being_recommended() {
+        let recommended = AgentProvider::recommended();
+
+        for id in [
+            "groq",
+            "localai",
+            "mistral",
+            "ollama",
+            "openrouter",
+            "together-ai",
+            "trustedrouter",
+        ] {
+            assert!(
+                !recommended
+                    .iter()
+                    .any(|provider| provider.to_static_str() == id)
+            );
+
+            let provider = AgentProvider::from_string(id).unwrap();
+            let config = default_config_for_provider(&provider);
+            let definition = AgentDefinition::new("my-agent".to_owned(), provider, config);
+            let saved = serde_yaml_ng::to_string(&definition).unwrap();
+            let definition: AgentDefinition = serde_yaml_ng::from_str(&saved).unwrap();
+            assert_eq!(definition.provider.info().id, id);
+            create(
+                PublicIdentifier::DynamicGlobal(definition.id.clone()),
+                definition,
+            )
+            .unwrap();
+        }
+    }
+
+    #[test]
     fn trustedrouter_default_config_matches_the_documented_sample() {
         let provider = AgentProvider::from_string("trustedrouter").unwrap();
         let config = default_config_for_provider(&provider);

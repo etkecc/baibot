@@ -124,7 +124,7 @@ agents:
     #       quality: null
     #
     # - id: localai
-    #   provider: localai
+    #   provider: openai-compatible
     #   config:
     #     base_url: http://127.0.0.1:42027/v1
     #     api_key: null
@@ -149,7 +149,7 @@ agents:
     #       quality: standard
     #
     # - id: ollama
-    #   provider: ollama
+    #   provider: openai-compatible
     #   config:
     #     base_url: "http://127.0.0.1:42026/v1"
     #     api_key: null

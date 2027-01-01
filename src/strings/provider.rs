@@ -4,15 +4,15 @@ use crate::agent::AgentProviderInfo;
 use crate::agent::AgentPurpose;
 
 pub fn invalid(provider: &str) -> String {
-    let choices_string = AgentProvider::choices()
+    let recommendations = AgentProvider::recommended()
         .iter()
         .map(|choice| format!("`{}`", choice.to_static_str(),))
         .collect::<Vec<String>>()
         .join(", ");
 
     format!(
-        "`{}` is not a valid provider choice. Valid choices are: {}",
-        provider, choices_string
+        "`{}` is not a valid provider choice. Recommended choices are {}.",
+        provider, recommendations
     )
 }
 
@@ -27,7 +27,7 @@ pub fn invalid_configuration_for_provider(
 }
 
 pub fn providers_list_intro() -> String {
-    "The list of supported providers is below.".to_owned()
+    "Recommended providers for new agents are listed below.".to_owned()
 }
 
 pub fn help_how_to_choose_heading() -> String {

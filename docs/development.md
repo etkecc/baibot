@@ -10,6 +10,9 @@ This bot is built in [🦀 Rust](https://www.rust-lang.org/) and uses the [mxlin
 For local development, we run all dependency services in [🐋 Docker](https://www.docker.com/) containers via [docker-compose](https://docs.docker.com/compose/).
 
 
+Before proposing a new provider integration, read the [provider contribution policy](./providers.md#provider-contribution-policy).
+
+
 ### Prerequisites
 
 - [🐋 Docker](https://www.docker.com/) and [docker-compose](https://docs.docker.com/compose/)
@@ -124,9 +127,7 @@ For local testing, **we recommend LocalAI**, because it runs fully locally and s
 
 ###### LocalAI
 
-[LocalAI](./providers.md#localai) supports all [🌟 features](./features.md) of the bot.
-
-If you decided to go with [LocalAI](./providers.md#localai):
+The LocalAI example uses [OpenAI Compatible](./providers.md#openai-compatible). To use it:
 
 - enable the `localai` entry in the `agents.static_definitions` list in the configuration file
 - adjust the `initial_global_config.handler.catch_all` setting in the configuration file (`null` -> `static/localai`)
@@ -138,14 +139,12 @@ If you'd like to use GPU acceleration, you may adjust the `SERVICE_LOCALAI_IMAGE
 
 ###### Ollama
 
-[Ollama](./providers.md#ollama) only supports [💬 text-generation](./features.md#-text-generation).
-
-If you decided to go with [Ollama](./providers.md#ollama):
+The Ollama example uses [OpenAI Compatible](./providers.md#openai-compatible) for text generation. To use it:
 
 - enable the `ollama` entry in the `agents.static_definitions` list in the configuration file
 - adjust the `initial_global_config.handler.catch_all` setting in the configuration file (`null` -> `static/ollama`)
 
-The [gemma3:1b](https://ollama.com/library/gemma3:1b) model was chosen as a default, because it's smallest/lightest and should run well under [Ollama](./providers.md#ollama) on most machines.
+The example uses [gemma3:1b](https://ollama.com/library/gemma3:1b), a small model that can run locally.
 
 ###### OpenAI
 

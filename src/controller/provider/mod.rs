@@ -43,7 +43,7 @@ pub async fn handle_help(message_context: &MessageContext, bot: &Bot) -> anyhow:
     ));
     message.push_str("\n\n");
 
-    for provider in AgentProvider::choices() {
+    for provider in AgentProvider::recommended() {
         let provider_info = provider.info();
 
         message.push_str(&format!(
