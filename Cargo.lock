@@ -3977,9 +3977,9 @@ dependencies = [
 
 [[package]]
 name = "tiktoken-rs"
-version = "0.12.1"
+version = "0.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2aeff724640cfe13037336ddf35befdffd2909cbdb65cf041cc8a4cf8c584cfa"
+checksum = "30c71dbb4a36516e04c51d9c6bfabf92e0fd4a4dcb9bb681502ecec6201df8a2"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
